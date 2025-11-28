@@ -7,6 +7,8 @@
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease-in-out infinite;
   min-height: 100vh;
   color: #333;
 }
@@ -17,13 +19,17 @@ body {
   padding: 20px;
   text-align: center;
   border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(102, 126, 234, 0.37);
+  text-shadow: 0 0 20px #764ba2, 0 0 40px #667eea;
 }
 
 .site-header h1 {
   color: #fff;
   font-size: 2.5em;
   margin-bottom: 15px;
-  animation: shimmer 3s infinite;
+  animation: shimmer 3s infinite, textGlow 2s alternate infinite;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px #fff, 0 0 40px #764ba2;
 }
 
 .site-header nav {
@@ -39,6 +45,26 @@ body {
   transition: all 0.3s ease;
   padding: 8px 16px;
   border-radius: 20px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 0 10px #764ba2, 0 0 20px #667eea;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header nav a::after {
+  content: '';
+  position: absolute;
+  left: -75%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+}
+
+.site-header nav a:hover::after {
+  left: 120%;
 }
 
 .site-header nav a:hover {
@@ -56,7 +82,7 @@ body {
   background: rgba(255, 255, 255, 0.95);
   padding: 40px;
   border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px #ffb347 inset;
   text-align: center;
   margin-bottom: 40px;
   animation: fadeInUp 0.8s ease;
@@ -69,6 +95,8 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  text-shadow: 0 0 10px #ffb347, 0 0 20px #764ba2;
+  animation: textGlow 2s alternate infinite;
 }
 
 .hero p {
@@ -110,21 +138,24 @@ body {
   cursor: pointer;
   transition: all 0.3s ease;
   color: #fff;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(270deg, #667eea, #764ba2, #ffb347, #ff5e62, #667eea);
+  background-size: 800% 800%;
+  animation: buttonGradient 4s ease infinite;
+  box-shadow: 0 0 20px #ffb347, 0 0 40px #764ba2;
 }
 
 .create-join button:hover {
   transform: translateY(-3px);
   box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
   animation: pulse 0.6s infinite;
+  filter: brightness(1.2) drop-shadow(0 0 10px #fff);
 }
 
 section {
   background: rgba(255, 255, 255, 0.95);
   padding: 40px;
   border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px #ffb347 inset;
   animation: fadeInUp 0.8s ease 0.2s both;
 }
 
@@ -132,6 +163,8 @@ section h3 {
   font-size: 1.5em;
   margin-bottom: 25px;
   color: #667eea;
+  text-shadow: 0 0 10px #ffb347, 0 0 20px #764ba2;
+  animation: textGlow 2s alternate infinite;
 }
 
 .room-list {
@@ -148,6 +181,7 @@ section h3 {
   border: 2px solid rgba(102, 126, 234, 0.3);
   transition: all 0.3s ease;
   cursor: pointer;
+  box-shadow: 0 0 20px #764ba2, 0 0 40px #ffb347;
 }
 
 .room-list li:hover {
@@ -203,6 +237,23 @@ footer {
   100% {
     box-shadow: 0 0 0 rgba(102, 126, 234, 0.8);
   }
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes buttonGradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes textGlow {
+  0% {text-shadow: 0 0 10px #ffb347, 0 0 20px #764ba2;}
+  100% {text-shadow: 0 0 30px #fff, 0 0 60px #ffb347;}
 }
 
 @media (max-width: 768px) {
